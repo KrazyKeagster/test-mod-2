@@ -46,13 +46,13 @@ public class SbTrackerClient implements ClientModInitializer {
 				Identifier.fromNamespaceAndPath(MOD_ID, "main"));
 
 		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.sbtracker.toggle", InputConstants.Type.KEYSYM, InputConstants.KEY_RIGHT_BRACKET, category));
+				"key.sbtracker.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_RBRACKET, category));
 		resetKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.sbtracker.reset", InputConstants.Type.KEYSYM, InputConstants.KEY_BACKSLASH, category));
+				"key.sbtracker.reset", InputConstants.Type.KEYBOARD, InputConstants.KEY_BACKSLASH, category));
 		cornerKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.sbtracker.corner", InputConstants.Type.KEYSYM, InputConstants.KEY_APOSTROPHE, category));
+				"key.sbtracker.corner", InputConstants.Type.KEYBOARD, InputConstants.KEY_APOSTROPHE, category));
 		markEventKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.sbtracker.mark_event", InputConstants.Type.KEYSYM, InputConstants.KEY_SEMICOLON, category));
+				"key.sbtracker.mark_event", InputConstants.Type.KEYBOARD, InputConstants.KEY_SEMICOLON, category));
 
 		// Mining event detection from system chat (the actionbar overlay is ignored).
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
@@ -122,7 +122,7 @@ public class SbTrackerClient implements ClientModInitializer {
 
 	private static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!config.visible || mc.options.hideGui || mc.level == null || !TRACKER.onHypixel(mc)) {
+		if (!config.visible || mc.gui.hud.isHidden() || mc.level == null || !TRACKER.onHypixel(mc)) {
 			return;
 		}
 
