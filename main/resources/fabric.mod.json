@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "sbtracker",
+	"version": "${version}",
+	"name": "SkyBlock Progress Tracker",
+	"description": "A client-side HUD add-on that tracks your Hypixel SkyBlock coin gains and coins per hour. Works alongside Skyblocker and moves out of its way. Display only: no automation.",
+	"authors": ["You"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.example.sbtracker.SbTrackerClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"skyblocker": "*"
+	}
+}
